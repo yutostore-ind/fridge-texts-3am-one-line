@@ -54,6 +54,9 @@ if (line.length < 1 || line.length > MAX_ENTRY_CHARS || !line.trim()) {
 if (line.includes("\n") || line.includes("\r")) {
   throw new Error("entry line must stay one line");
 }
+if (line !== line.trim() || /https?:\/\//i.test(line)) {
+  throw new Error("entry line must have no edge whitespace or links");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
