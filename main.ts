@@ -57,6 +57,9 @@ if (line.includes("\n") || line.includes("\r")) {
 if (line !== line.trim() || /https?:\/\//i.test(line)) {
   throw new Error("entry line must have no edge whitespace or links");
 }
+if (/ {2,}/.test(line) || line.includes("\t")) {
+  throw new Error("entry line must use single spaces only");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
